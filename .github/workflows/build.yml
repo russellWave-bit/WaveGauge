@@ -33,17 +33,18 @@ jobs:
         run: |
           if [ -f WaveGauge.zip ]; then unzip -q -o WaveGauge.zip; fi
           cd WaveGauge
-          gradle assembleDebug --no-daemon --stacktrace
+          gradle assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/WaveGauge.apk
 
       - name: Keep the APK as a download
         uses: actions/upload-artifact@v4
         with:
           name: wavegauge-apk
-          path: WaveGauge/app/build/outputs/apk/debug/app-debug.apk
+          path: WaveGauge/app/build/outputs/apk/release/WaveGauge.apk
 
       - name: Publish the APK as a release (direct download)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: WaveGauge build ${{ github.run_number }}
-          files: WaveGauge/app/build/outputs/apk/debug/app-debug.apk
+          files: WaveGauge/app/build/outputs/apk/release/WaveGauge.apk
