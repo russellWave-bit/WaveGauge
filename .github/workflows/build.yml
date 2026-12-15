@@ -34,7 +34,9 @@ jobs:
           if [ -f WaveGauge.zip ]; then unzip -q -o WaveGauge.zip; fi
           cd WaveGauge
           gradle assembleRelease --no-daemon --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/WaveGauge.apk
+          ls -R app/build/outputs/apk/release
+          APK=$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)
+          cp "$APK" app/build/outputs/apk/release/WaveGauge.apk
 
       - name: Keep the APK as a download
         uses: actions/upload-artifact@v4
