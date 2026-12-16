@@ -32,6 +32,9 @@ jobs:
       - name: Unpack and build the app
         run: |
           if [ -f WaveGauge.zip ]; then unzip -q -o WaveGauge.zip; fi
+          for n in 1 2 3 4 5 6 7 8 9; do
+            if [ -f "WaveGauge ($n).zip" ]; then unzip -q -o "WaveGauge ($n).zip"; fi
+          done
           cd WaveGauge
           gradle assembleDebug --no-daemon --stacktrace
           mkdir -p app/build/outputs/apk/release
